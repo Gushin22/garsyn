@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>garsyn · MiniMax H3</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <main class="shell">
+      <header class="brand">
+        <p class="mark">garsyn</p>
+        <h1>MiniMax H3 视频台</h1>
+        <p class="lede">提示词、附件、下载，都在这一页完成。</p>
+      </header>
+
+      {% if not key_ready %}
+      <p class="banner" role="status">
+        服务器未检测到 <code>XIUAI_API_KEY</code>。先在启动终端里 export 再打开本页。
+      </p>
+      {% endif %}
+
+      <section class="stage" aria-label="生成表单">
+        <form id="job-form">
+          <label class="field">
+            <span>提示词</span>
+            <textarea
+              id="prompt"
+              name="prompt"
+              rows="6"
+              required
+              placeholder="描述镜头、动作、声音。角色请明确为成年。"
+            ></textarea>
+          </label>
+
+          <label class="field drop" id="dropzone">
+            <span>附件图片</span>
+            <input id="images" name="images" type="file" accept="image/*" multiple />
+            <em>拖拽到这里，或点击选择。可多张，用作参考图。</em>
+            <ul id="file-list"></ul>
+          </label>
+
+          <div class="grid">
+            <label class="field">
+              <span>时长（秒）</span>
+              <input id="duration" name="duration" type="number" min="4" max="15" value="5" />
+            </label>
+            <label class="field">
+              <span>分辨率</span>
+              <select id="resolution" name="resolution">
+                <option value="768P" selected>768P</option>
+                <option value="2K">2K</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>比例</span>
+              <select id="ratio" name="ratio">
+                <option value="9:16" selected>9:16</option>
+                <option value="16:9">16:9</option>
+                <option value="1:1">1:1</option>
+                <option value="3:4">3:4</option>
+                <option value="4:3">4:3</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>图片角色</span>
+              <select id="image_role" name="image_role">
+                <option value="reference_image" selected>reference_image</option>
+                <option value="first_frame">first_frame</option>
+                <option value="last_frame">last_frame</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="check">
+            <input id="generate_audio" name="generate_audio" type="checkbox" checked />
+            <span>生成音轨</span>
+          </label>
+
+          <div class="actions">
+            <button id="submit" type="submit">开始生成</button>
+            <p id="form-status" class="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="jobs" aria-label="任务列表">
+        <div class="jobs-head">
+          <h2>任务</h2>
+          <button id="refresh" type="button" class="ghost">刷新</button>
+        </div>
+        <div id="jobs" class="job-list"></div>
+      </section>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,372 @@
+:root {
+  --ink: #12100e;
+  --panel: rgba(28, 24, 20, 0.78);
+  --line: rgba(242, 220, 188, 0.16);
+  --sand: #f2dcbc;
+  --muted: #b7a894;
+  --copper: #d27a3a;
+  --ok: #7ecf9a;
+  --bad: #ef7d6a;
+  --glow: radial-gradient(1200px 600px at 15% -10%, rgba(210, 122, 58, 0.28), transparent 55%),
+    radial-gradient(900px 500px at 90% 10%, rgba(90, 140, 160, 0.18), transparent 50%),
+    linear-gradient(160deg, #1a1612 0%, #0d0c0b 48%, #15111a 100%);
+  --font-display: "Syne", sans-serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  color: var(--sand);
+  font-family: var(--font-body);
+  background: var(--ink);
+  background-image: var(--glow);
+  background-attachment: fixed;
+}
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  opacity: 0.18;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+  animation: drift 18s linear infinite;
+}
+
+.shell {
+  width: min(920px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 3.5rem 0 4rem;
+  animation: rise 0.7s ease both;
+}
+
+.brand {
+  margin-bottom: 2rem;
+}
+
+.mark {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.brand h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.lede,
+.banner,
+.field span,
+.jobs-head h2,
+.status,
+.job .meta,
+.drop em {
+  color: var(--muted);
+}
+
+.lede {
+  margin: 0.7rem 0 0;
+  max-width: 36rem;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.banner {
+  margin: 0 0 1.25rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(239, 125, 106, 0.35);
+  background: rgba(239, 125, 106, 0.08);
+  color: #ffd2c8;
+}
+
+.banner code {
+  color: var(--sand);
+}
+
+.stage,
+.jobs {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  padding: 1.25rem;
+}
+
+.stage {
+  margin-bottom: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.field span,
+.jobs-head h2 {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+textarea,
+input[type="number"],
+select,
+button,
+.ghost {
+  font: inherit;
+}
+
+textarea,
+input[type="number"],
+select {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: rgba(8, 7, 6, 0.55);
+  color: var(--sand);
+  padding: 0.85rem 0.95rem;
+  border-radius: 0;
+  outline: none;
+}
+
+textarea:focus,
+input[type="number"]:focus,
+select:focus {
+  border-color: rgba(210, 122, 58, 0.7);
+  box-shadow: 0 0 0 3px rgba(210, 122, 58, 0.15);
+}
+
+.drop {
+  position: relative;
+  padding: 1rem;
+  border: 1px dashed rgba(242, 220, 188, 0.28);
+  background: rgba(8, 7, 6, 0.35);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.drop.dragover {
+  border-color: var(--copper);
+  background: rgba(210, 122, 58, 0.08);
+}
+
+.drop input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.drop em {
+  font-style: normal;
+  font-size: 0.92rem;
+}
+
+#file-list {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+#file-list li {
+  color: var(--sand);
+  font-size: 0.92rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.25rem 0 1rem;
+  color: var(--sand);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+button,
+.ghost {
+  border: 0;
+  cursor: pointer;
+  padding: 0.85rem 1.25rem;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+button[type="submit"] {
+  background: var(--copper);
+  color: #1a1008;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+button[type="submit"]:hover {
+  transform: translateY(-1px);
+  background: #e18945;
+}
+
+button[type="submit"]:disabled {
+  opacity: 0.55;
+  cursor: wait;
+  transform: none;
+}
+
+.ghost {
+  background: transparent;
+  color: var(--sand);
+  border: 1px solid var(--line);
+}
+
+.ghost:hover {
+  border-color: rgba(242, 220, 188, 0.4);
+}
+
+.jobs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.jobs-head h2 {
+  margin: 0;
+}
+
+.job-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.job {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--line);
+  background: rgba(8, 7, 6, 0.4);
+  animation: rise 0.45s ease both;
+}
+
+.job header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.job strong {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+}
+
+.pill {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pill.running {
+  color: #f0c27a;
+}
+
+.pill.succeeded {
+  color: var(--ok);
+}
+
+.pill.failed {
+  color: var(--bad);
+}
+
+.job p {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+
+.job .error {
+  color: #ffb4a8;
+}
+
+.job footer {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.job a {
+  color: var(--sand);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.empty {
+  color: var(--muted);
+  padding: 0.5rem 0;
+}
+
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .shell {
+    width: min(100% - 1.25rem, 920px);
+    padding-top: 2rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .job header {
+    flex-direction: column;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-2%, -1%, 0);
+  }
+}

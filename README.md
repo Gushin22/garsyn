@@ -5,10 +5,25 @@
 ## 准备
 
 ```bash
+python -m pip install -r requirements.txt
 export XIUAI_API_KEY=your-key
 ```
 
 密钥只放环境变量，参见 `.env.example`。不要写进仓库。
+
+## Web 界面
+
+```bash
+python -m garsyn.web
+```
+
+浏览器打开 `http://127.0.0.1:7860`。页面可填写提示词、上传附件、查看任务，完成后直接下载到本地。成片也会保存在 `~/.garsyn/jobs/<id>/output.mp4`。
+
+可选参数：
+
+```bash
+python -m garsyn.web --host 127.0.0.1 --port 7860
+```
 
 ## 命令行
 
