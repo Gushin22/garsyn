@@ -21,13 +21,24 @@
         <p class="lede">提示词、附件、下载，都在这一页完成。</p>
       </header>
 
-      {% if not key_ready %}
-      <p class="banner" role="status">
-        服务器未检测到 <code>XIUAI_API_KEY</code>。先在启动终端里 export 再打开本页。
+      <p id="key-banner" class="banner{% if key_ready %} hidden{% endif %}" role="status">
+        还没有 API Key。在下面保存一次后，下次一键启动会自动读取。
       </p>
-      {% endif %}
 
       <section class="stage" aria-label="生成表单">
+        <form id="key-form" class="key-form">
+          <label class="field">
+            <span>XiuAI API Key</span>
+            <input id="api_key" name="api_key" type="password" placeholder="sk-..." autocomplete="off" />
+          </label>
+          <div class="actions">
+            <button id="save-key" type="submit" class="ghost">保存密钥</button>
+            <p id="key-status" class="status" aria-live="polite">
+              {% if key_ready %}密钥已就绪{% else %}密钥未设置{% endif %}
+            </p>
+          </div>
+        </form>
+
         <form id="job-form">
           <label class="field">
             <span>提示词</span>

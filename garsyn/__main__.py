@@ -1,4 +1,6 @@
-"""python -m garsyn --prompt "..." -i a.jpg -o out.mp4"""
+"""python -m garsyn  → desktop app
+python -m garsyn video ... → CLI generator
+"""
 
 from __future__ import annotations
 
@@ -6,12 +8,10 @@ import argparse
 import sys
 from pathlib import Path
 
-from garsyn.minimax import MiniMaxError, generate_video
 
-
-def build_parser() -> argparse.ArgumentParser:
+def build_video_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="python -m garsyn",
+        prog="python -m garsyn video",
         description="Generate MiniMax-H3-uncensored video through XiuAI and save it locally.",
     )
     parser.add_argument(
@@ -38,51 +38,25 @@ def build_parser() -> argparse.ArgumentParser:
         default="output.mp4",
         help="Local path for the downloaded video (default: output.mp4).",
     )
-    parser.add_argument(
-        "--duration",
-        type=int,
-        default=5,
-        help="Video length in seconds, 4-15 (default: 5).",
-    )
-    parser.add_argument(
-        "--resolution",
-        default="768P",
-        help="Output resolution, e.g. 768P or 2K (default: 768P).",
-    )
-    parser.add_argument(
-        "--ratio",
-        default="9:16",
-        help="Aspect ratio (default: 9:16).",
-    )
+    parser.add_argument("--duration", type=int, default=5)
+    parser.add_argument("--resolution", default="768P")
+    parser.add_argument("--ratio", default="9:16")
     parser.add_argument(
         "--image-role",
         default="reference_image",
         choices=("reference_image", "first_frame", "last_frame"),
-        help="Role for attached images (default: reference_image).",
     )
-    parser.add_argument(
-        "--no-audio",
-        action="store_true",
-        help="Request a silent video.",
-    )
-    parser.add_argument(
-        "--poll-interval",
-        type=float,
-        default=5.0,
-        help="Seconds between status polls (default: 5).",
-    )
-    parser.add_argument(
-        "--poll-timeout",
-        type=float,
-        default=600.0,
-        help="Max seconds to wait for the task (default: 600).",
-    )
+    parser.add_argument("--no-audio", action="store_true")
+    parser.add_argument("--poll-interval", type=float, default=5.0)
+    parser.add_argument("--poll-timeout", type=float, default=600.0)
     return parser
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = build_parser()
-    args = parser.parse_args(sys.argv[1:] if argv is None else argv)
+def run_video(argv: list[str]) -> int:
+    from garsyn.minimax import MiniMaxError, generate_video
+
+    parser = build_video_parser()
+    args = parser.parse_args(argv)
     prompt = (args.prompt or " ".join(args.prompt_words)).strip()
     if not prompt:
         parser.print_help(sys.stderr)
@@ -116,6 +90,42 @@ def main(argv: list[str] | None = None) -> int:
     print(f"status: {result['status']}")
     print(f"output: {result['output']}")
     return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = list(sys.argv[1:] if argv is None else argv)
+    if not args:
+        from garsyn.desktop import main as desktop_main
+
+        return desktop_main([])
+
+    command = args[0]
+    if command in {"desktop", "app", "ui"}:
+        from garsyn.desktop import main as desktop_main
+
+        return desktop_main(args[1:])
+    if command in {"web", "serve"}:
+        from garsyn.web import main as web_main
+
+        return web_main(args[1:])
+    if command == "video":
+        return run_video(args[1:])
+    if command in {"-h", "--help", "help"}:
+        print(
+            "usage:\n"
+            "  python -m garsyn              # one-click desktop app\n"
+            "  python -m garsyn desktop      # same\n"
+            "  python -m garsyn web          # browser server only\n"
+            "  python -m garsyn video -p ..  # CLI generator\n"
+        )
+        return 0
+
+    # Backward compatible: treat old CLI flags as video mode.
+    if args[0].startswith("-") or args[0] not in {"desktop", "web", "video"}:
+        return run_video(args)
+
+    print(f"unknown command: {command}", file=sys.stderr)
+    return 2
 
 
 if __name__ == "__main__":

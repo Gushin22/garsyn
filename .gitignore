@@ -6,3 +6,7 @@ __pycache__/
 output.mp4
 *.mp4
 !tests/**/*.mp4
+build/
+dist/
+*.spec
+.garsyn/

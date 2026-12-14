@@ -95,6 +95,31 @@ body {
   color: #ffd2c8;
 }
 
+.hidden {
+  display: none !important;
+}
+
+.key-form {
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+input[type="password"] {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: rgba(8, 7, 6, 0.55);
+  color: var(--sand);
+  padding: 0.85rem 0.95rem;
+  border-radius: 0;
+  outline: none;
+}
+
+input[type="password"]:focus {
+  border-color: rgba(210, 122, 58, 0.7);
+  box-shadow: 0 0 0 3px rgba(210, 122, 58, 0.15);
+}
+
 .banner code {
   color: var(--sand);
 }

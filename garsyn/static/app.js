@@ -1,6 +1,9 @@
 const form = document.getElementById("job-form");
+const keyForm = document.getElementById("key-form");
 const submit = document.getElementById("submit");
 const formStatus = document.getElementById("form-status");
+const keyStatus = document.getElementById("key-status");
+const keyBanner = document.getElementById("key-banner");
 const jobsEl = document.getElementById("jobs");
 const refreshBtn = document.getElementById("refresh");
 const imagesInput = document.getElementById("images");
@@ -11,6 +14,11 @@ let pollTimer = null;
 
 function setStatus(text) {
   formStatus.textContent = text || "";
+}
+
+function setKeyReady(ready) {
+  keyStatus.textContent = ready ? "密钥已就绪" : "密钥未设置";
+  keyBanner.classList.toggle("hidden", ready);
 }
 
 function renderFiles() {
@@ -100,6 +108,28 @@ function schedulePoll(jobs) {
     }, 3000);
   }
 }
+
+keyForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const apiKey = document.getElementById("api_key").value.trim();
+  if (!apiKey) {
+    keyStatus.textContent = "请输入密钥";
+    return;
+  }
+  try {
+    const response = await fetch("/api/settings/key", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ api_key: apiKey }),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+    document.getElementById("api_key").value = "";
+    setKeyReady(true);
+  } catch (error) {
+    keyStatus.textContent = error.message || String(error);
+  }
+});
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
